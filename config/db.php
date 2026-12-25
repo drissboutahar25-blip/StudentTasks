@@ -1,25 +1,18 @@
 
 <?php
-
 $url = getenv('mysql://u_cmy3bkdrt09o701qp5jw1v8yl:4142effca8bc33ccc38815276d08480e66a2bf1781c48ea3@ethiodeploy-shared-mysql:3306/a_cmy3bkdrt09o701qp5jw1v8yl');
 
 try {
     if ($url) {
-        // Connexion MySQL sur EthioDeploy
         $db = parse_url($url);
 
         if (
             $db === false ||
-            !isset(
-                $db['host'],
-                $db['user'],
-                $db['pass'],
-                $db['path']
-            )
+            empty($db['host']) ||
+            empty($db['path']) ||
+            !isset($db['user'], $db['pass'])
         ) {
-            throw new RuntimeException(
-                'Configuration MySQL invalide.'
-            );
+            throw new RuntimeException('Configuration MySQL invalide.');
         }
 
         $host = $db['host'];
@@ -29,7 +22,7 @@ try {
         $password = rawurldecode($db['pass']);
 
     } else {
-        // Connexion locale XAMPP
+        // Configuration locale XAMPP
         $host = getenv('DB_HOST') ?: 'localhost';
         $port = getenv('DB_PORT') ?: 3306;
         $dbname = getenv('DB_NAME') ?: 'studenttask_db';
